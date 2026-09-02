@@ -37,7 +37,7 @@ composer validate --strict
 composer test
 ```
 
-Install the WordPress 7.0.2 test environment and run integration tests:
+Install the WordPress 7.1 test environment and run integration tests:
 
 ```bash
 bash bin/install-wp-tests.sh \
@@ -45,7 +45,7 @@ bash bin/install-wp-tests.sh \
   root \
   '' \
   127.0.0.1:3306 \
-  7.0.2
+  7.1
 
 composer test:integration
 ```

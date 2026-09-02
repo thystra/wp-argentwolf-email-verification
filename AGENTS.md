@@ -4,7 +4,7 @@
 
 - Public name: **ArgentWolf Email Verification**
 - WordPress.org slug: `argentwolf-email-verification`
-- Git repository: `https://github.com/thystra/wp-argentwolf-email-verification`
+- Git repository: `https://forgejo.argentwolf.org/alan/wp-plugin-argentwolf-email-verification`
 - Normal local checkout: `~/src/wp-argentwolf-email-verification`
 - Backup root: `~/src/backups/wp-argentwolf-email-verification-backups`
 - Main plugin file: `argentwolf-email-verification.php`
@@ -13,7 +13,9 @@
 - Minimum supported PHP version: PHP 8.4
 
 Do not shorten the public product name to “Argent Email Verification” or restore
-the former Wolf & Raven product name.
+the former Wolf & Raven product name. Forgejo is the authoritative development
+repository; any GitHub copy is a downstream mirror unless explicitly designated
+otherwise.
 
 ## Working conventions
 

@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: ArgentWolf Email Verification
- * Plugin URI: https://github.com/thystra/wp-argentwolf-email-verification
+ * Plugin URI: https://forgejo.argentwolf.org/alan/wp-plugin-argentwolf-email-verification
  * Description: Keeps newly self-registered accounts inactive until the user verifies the registered email address. Verification is processed locally through WordPress and wp_mail().
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.1
  * Requires PHP: 8.4
  * Author: Alan Johnson
- * Author URI: https://github.com/thystra
+ * Author URI: https://forgejo.argentwolf.org/alan
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: argentwolf-email-verification
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class ArgentWolf_Email_Verification {
-	private const VERSION            = '1.0.0';
+	private const VERSION            = '1.0.1';
 	private const OPTION_INITIALIZED = 'wrav_ev_initialized';
 	private const OPTION_SETTINGS    = 'wrav_ev_settings';
 
@@ -31,7 +31,7 @@ final class ArgentWolf_Email_Verification {
 	private const VERIFY_ACTION = 'wrav_verify_email';
 	private const CRON_HOOK     = 'wrav_ev_daily_cleanup';
 	private const SETTINGS_PAGE = 'argentwolf-email-verification';
-	private const PROJECT_URL   = 'https://github.com/thystra/wp-argentwolf-email-verification';
+	private const PROJECT_URL   = 'https://forgejo.argentwolf.org/alan/wp-plugin-argentwolf-email-verification';
 
 	/** @var bool Permit the plugin's own verification message to reach a pending account. */
 	private static $allow_pending_recipient_mail = false;
@@ -1222,7 +1222,7 @@ final class ArgentWolf_Email_Verification {
 
 	public static function add_plugin_action_links( array $links ): array {
 		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::SETTINGS_PAGE ) ) . '">' . esc_html__( 'Settings', 'argentwolf-email-verification' ) . '</a>';
-		$project_link  = '<a href="' . esc_url( self::PROJECT_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GitHub', 'argentwolf-email-verification' ) . '</a>';
+		$project_link  = '<a href="' . esc_url( self::PROJECT_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Forgejo', 'argentwolf-email-verification' ) . '</a>';
 		array_unshift( $links, $settings_link );
 		$links[] = $project_link;
 		return $links;
@@ -1301,7 +1301,7 @@ final class ArgentWolf_Email_Verification {
 			<p><?php echo esc_html__( 'ArgentWolf Email Verification is free and open source. Use the project repository to report issues, contribute improvements, and support further development.', 'argentwolf-email-verification' ); ?></p>
 			<p>
 				<a class="button button-secondary" href="<?php echo esc_url( self::PROJECT_URL ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php echo esc_html__( 'View project on GitHub', 'argentwolf-email-verification' ); ?>
+					<?php echo esc_html__( 'View project on Forgejo', 'argentwolf-email-verification' ); ?>
 				</a>
 			</p>
 		</div>

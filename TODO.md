@@ -37,8 +37,8 @@
 
 ## Milestone 3 — Settings and project support
 
-- [x] Add the public GitHub repository link to the settings page.
-- [x] Add a GitHub link to the plugin action row.
+- [x] Add the public project repository link to the settings page.
+- [x] Add a project repository link to the plugin action row.
 - [x] Keep the link passive: no remote admin assets, telemetry, advertisements,
   or update checks.
 - [ ] Decide whether a separate contribution/donation URL belongs in a future
@@ -105,7 +105,7 @@
 - [x] Add a deterministic release ZIP builder.
 - [x] Keep generated packages under ignored `dist/`.
 - [x] Add checksums to release output.
-- [x] Add a GitHub Actions quality workflow after local standards checks pass.
+- [x] Add a Forgejo Actions quality workflow after local standards checks pass.
 - [x] Add reproducible release notes and an annotated tag procedure.
 - [x] Confirm the built ZIP contains no contributor-only or personalized files.
 

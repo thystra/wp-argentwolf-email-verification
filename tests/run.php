@@ -24,7 +24,7 @@ $composer = json_decode(
 	(string) file_get_contents( $root . '/composer.json' ),
 	true
 );
-$workflow = file_get_contents( $root . '/.github/workflows/ci.yml' );
+$workflow = file_get_contents( $root . '/.forgejo/workflows/ci.yml' );
 $legacy   = file_get_contents(
 	$root . '/docs/legacy-api-deprecation.md'
 );
@@ -41,12 +41,12 @@ preg_match(
 );
 
 $assert(
-	'1.0.0' === ( $header[1] ?? null ),
-	'Plugin header version must be 1.0.0.'
+	'1.0.1' === ( $header[1] ?? null ),
+	'Plugin header version must be 1.0.1.'
 );
 $assert(
-	'1.0.0' === ( $stable[1] ?? null ),
-	'Stable Tag must be 1.0.0.'
+	'1.0.1' === ( $stable[1] ?? null ),
+	'Stable Tag must be 1.0.1.'
 );
 $assert(
 	str_contains(
@@ -54,6 +54,20 @@ $assert(
 		'Plugin Name: ArgentWolf Email Verification'
 	),
 	'Plugin display name must remain canonical.'
+);
+$assert(
+	str_contains(
+		(string) $main,
+		'Plugin URI: https://forgejo.argentwolf.org/alan/wp-plugin-argentwolf-email-verification'
+	),
+	'Plugin URI must point to the authoritative Forgejo repository.'
+);
+$assert(
+	str_contains(
+		(string) $main,
+		'Author URI: https://forgejo.argentwolf.org/alan'
+	),
+	'Author URI must point to the Forgejo profile.'
 );
 $assert(
 	str_contains(
@@ -94,7 +108,7 @@ $assert(
 	'^9.6.16' === (
 		$composer['require-dev']['phpunit/phpunit'] ?? null
 	),
-	'WordPress 7.0 integration must use PHPUnit 9.6.'
+	'WordPress 7.1 integration must use PHPUnit 9.6.'
 );
 $assert(
 	str_contains( (string) $workflow, "php-version: '8.4'" ),
@@ -107,6 +121,36 @@ $assert(
 $assert(
 	! str_contains( (string) $workflow, "- '7.4'" ),
 	'CI must not advertise unsupported PHP 7.4.'
+);
+$assert(
+	3 === substr_count( (string) $workflow, 'runs-on: forgejo-workstation' ),
+	'All three Forgejo CI jobs must target the forgejo-workstation runner label.'
+);
+$assert(
+	! str_contains( (string) $workflow, 'runs-on: ubuntu-latest' ),
+	'Forgejo CI must not target GitHub-hosted ubuntu-latest runners.'
+);
+$assert(
+	str_contains( (string) $workflow, 'WordPress 7.1 integration' ),
+	'CI must exercise the WordPress 7.1 integration suite.'
+);
+$assert(
+	str_contains( (string) $workflow, 'mysql:3306' ),
+	'Forgejo WordPress integration tests must address the MySQL service by name.'
+);
+$assert(
+	str_contains(
+		(string) $workflow,
+		'https://data.forgejo.org/actions/checkout@'
+	),
+	'CI checkout must use the Forgejo-hosted checkout action.'
+);
+$assert(
+	str_contains(
+		(string) $workflow,
+		'https://code.forgejo.org/actions/upload-artifact@'
+	),
+	'CI artifact upload must use the Forgejo-compatible upload action.'
 );
 $assert(
 	str_contains(

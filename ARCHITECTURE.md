@@ -145,7 +145,7 @@ The settings page is under **Settings → Email Verification** and contains:
 - pending-account count;
 - next scheduled cleanup;
 - a manual cleanup action;
-- a public GitHub project link for issues, contributions, and support of further
+- a public Forgejo project link for issues, contributions, and support of further
   development.
 
 The support link is informational and must not load remote scripts, tracking

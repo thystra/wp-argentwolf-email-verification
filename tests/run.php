@@ -24,9 +24,12 @@ $composer = json_decode(
 	(string) file_get_contents( $root . '/composer.json' ),
 	true
 );
-$workflow      = file_get_contents( $root . '/.forgejo/workflows/ci.yml' );
-$build_release = file_get_contents( $root . '/scripts/build-release.sh' );
-$legacy        = file_get_contents(
+$workflow        = file_get_contents( $root . '/.forgejo/workflows/ci.yml' );
+$build_release   = file_get_contents( $root . '/scripts/build-release.sh' );
+$runtime_harness = file_get_contents(
+	$root . '/tests/integration/wordpress-release-smoke.sh'
+);
+$legacy          = file_get_contents(
 	$root . '/docs/legacy-api-deprecation.md'
 );
 
@@ -161,6 +164,13 @@ $assert(
 $assert(
 	! str_contains( (string) $build_release, 'sha256sum "$archive" > "$archive.sha256"' ),
 	'Release checksums must not record an absolute build-workspace path.'
+);
+$assert(
+	str_contains(
+		(string) $runtime_harness,
+		'"$WPCLI_IMAGE" wp "$@"'
+	),
+	'Runtime qualification must invoke the wp executable explicitly in the WP-CLI image.'
 );
 $assert(
 	str_contains(

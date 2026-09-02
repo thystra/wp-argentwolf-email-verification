@@ -204,7 +204,7 @@ wp_cli() {
         --env WORDPRESS_DB_PASSWORD=wordpress \
         --env WORDPRESS_DB_NAME=wordpress \
         --user 33:33 \
-        "$WPCLI_IMAGE" "$@"
+        "$WPCLI_IMAGE" wp "$@"
 }
 
 wait_for_database() {
@@ -588,6 +588,8 @@ docker pull "$DB_IMAGE"
 printf 'WordPress image digest: %s\n' "$(image_digest "$WORDPRESS_IMAGE")"
 printf 'WP-CLI image digest: %s\n' "$(image_digest "$WPCLI_IMAGE")"
 printf 'Database image digest: %s\n' "$(image_digest "$DB_IMAGE")"
+docker run --rm "$WPCLI_IMAGE" wp --info >/dev/null
+pass "Pinned WP-CLI image executes the wp command"
 
 printf '\n=== Fresh-install qualification ===\n'
 run_fresh_install_phase

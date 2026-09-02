@@ -460,11 +460,10 @@ run_fresh_install_phase() {
 
     CURRENT_PHASE="fresh:plugin-check"
     wp_cli plugin install plugin-check --version="$PLUGIN_CHECK_VERSION" --activate
-    wp_cli plugin check "/qa/$ARTIFACT_FILENAME"
-    pass "Plugin Check static checks pass against the exact downloaded ZIP"
+    wp_cli plugin check "$SLUG"
+    pass "Plugin Check static checks pass against the installed exact release artifact"
     wp_cli plugin check "$SLUG" --require=/var/www/html/wp-content/plugins/plugin-check/cli.php
-    pass "Plugin Check runtime checks pass against the installed release"
-}
+    pass "Plugin Check runtime checks pass against the installed release"}
 
 run_upgrade_phase() {
     [[ -n "${UPGRADE_FROM_VERSION:-}" && -n "${PREVIOUS_ARTIFACT_URL:-}" ]] || {

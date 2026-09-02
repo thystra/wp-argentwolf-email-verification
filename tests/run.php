@@ -24,8 +24,9 @@ $composer = json_decode(
 	(string) file_get_contents( $root . '/composer.json' ),
 	true
 );
-$workflow = file_get_contents( $root . '/.forgejo/workflows/ci.yml' );
-$legacy   = file_get_contents(
+$workflow      = file_get_contents( $root . '/.forgejo/workflows/ci.yml' );
+$build_release = file_get_contents( $root . '/scripts/build-release.sh' );
+$legacy        = file_get_contents(
 	$root . '/docs/legacy-api-deprecation.md'
 );
 
@@ -151,6 +152,15 @@ $assert(
 		'https://code.forgejo.org/actions/upload-artifact@'
 	),
 	'CI artifact upload must use the Forgejo-compatible upload action.'
+);
+$assert(
+	str_contains( (string) $build_release, 'cd "$DIST"' )
+		&& str_contains( (string) $build_release, 'sha256sum "$(basename "$archive")"' ),
+	'Release checksums must be generated from inside dist with a portable ZIP basename.'
+);
+$assert(
+	! str_contains( (string) $build_release, 'sha256sum "$archive" > "$archive.sha256"' ),
+	'Release checksums must not record an absolute build-workspace path.'
 );
 $assert(
 	str_contains(

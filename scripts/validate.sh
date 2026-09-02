@@ -139,7 +139,7 @@ main() {
         "${plugin_version}"
     printf 'PASS: public naming and path checks passed.\n'
     printf 'PASS: readme.txt size is %s bytes.\n' "${readme_bytes}"
-    printf 'NOTE: Plugin Check and runtime staging tests remain separate gates.\n'
+    printf 'NOTE: Plugin Check and disposable runtime qualification remain separate gates.\n'
     return 0
 }
 

@@ -79,7 +79,9 @@
 - [ ] Test cleanup exclusions, batching, retention disabled, and manual cleanup.
 - [ ] Add WordPress Coding Standards and PHPCompatibility checks.
 - [ ] Resolve all required Plugin Check findings.
-- [ ] Run tests across supported PHP and WordPress versions.
+- [x] Add a disposable Docker runtime-qualification harness for exact public release artifacts.
+- [x] Cover native registration, verification, resend/token replacement, mail suppression, and upgrade behavior in the runtime harness.
+- [ ] Run disposable runtime qualification across additional supported PHP and WordPress combinations as release policy requires.
 
 ## Milestone 7 — Upgrade and basename transition
 
@@ -105,6 +107,8 @@
 - [x] Add a deterministic release ZIP builder.
 - [x] Keep generated packages under ignored `dist/`.
 - [x] Add checksums to release output.
+- [x] Make release checksum files portable by recording the ZIP basename rather than a CI workspace path.
+- [x] Hash completed runtime-qualification reports only after terminal logging is closed and flushed.
 - [x] Add a Forgejo Actions quality workflow after local standards checks pass.
 - [x] Add reproducible release notes and an annotated tag procedure.
 - [x] Confirm the built ZIP contains no contributor-only or personalized files.

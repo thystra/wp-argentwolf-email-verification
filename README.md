@@ -57,6 +57,21 @@ bash scripts/build-release.sh
 ```
 
 The release package intentionally contains only the main plugin file,
-`readme.txt`, and `LICENSE`.
+`readme.txt`, and `LICENSE`. Release checksum files contain the ZIP basename
+rather than a build-host absolute path.
+
+Before WordPress.org publication, qualify the exact public release artifact in
+a disposable Docker WordPress environment. The harness downloads the release
+through its public Forgejo URL, verifies its pinned SHA-256 and public Git tag,
+then exercises clean-install, registration/verification, Plugin Check, and
+upgrade behavior:
+
+```bash
+bash tests/integration/wordpress-release-smoke.sh \
+  tests/integration/release-targets/1.0.1.env
+```
+
+See `tests/integration/README.md` for the release-asset prerequisite, VM workflow,
+environment overrides, and report/checksum behavior.
 
 <!-- EOF: README.md -->

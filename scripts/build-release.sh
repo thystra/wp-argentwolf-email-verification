@@ -43,7 +43,10 @@ rm -f "$archive"
     zip -q -r "$archive" "$SLUG"
 )
 
-sha256sum "$archive" > "$archive.sha256"
+(
+    cd "$DIST"
+    sha256sum "$(basename "$archive")" > "$(basename "$archive").sha256"
+)
 
 printf 'Built: %s\n' "$archive"
 printf 'Checksum: %s\n' "$archive.sha256"

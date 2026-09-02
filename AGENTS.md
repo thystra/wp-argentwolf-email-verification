@@ -114,8 +114,18 @@ git diff --check
 git diff
 ```
 
-Before a WordPress.org submission, also run Plugin Check against the built ZIP in
-a staging WordPress installation and exercise runtime checks.
+Before a WordPress.org submission, also qualify the exact canonical release ZIP
+in a disposable/resettable WordPress runtime environment. The project harness is
+`tests/integration/wordpress-release-smoke.sh`. It must download the artifact
+through its public Forgejo/GitHub release URL rather than rebuilding it or
+copying a private developer-local ZIP into the test site. Verify the pinned
+SHA-256 before installation, exercise Plugin Check and plugin-specific runtime
+behavior, and test upgrades from the relevant previously published release.
+
+Runtime-qualification reports are release evidence. Terminal logging must stop
+and flush before the report SHA-256 is calculated. Print the finished report
+path and checksum after logging is closed, and write an adjacent portable
+`.sha256` file. Do not append the checksum to the report it hashes.
 
 Review and release commands should include, as appropriate:
 

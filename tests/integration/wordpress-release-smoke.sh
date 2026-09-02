@@ -38,6 +38,7 @@ REPORT_ROOT="${QA_REPORT_ROOT:-$ROOT/test-reports}"
 
 WORDPRESS_IMAGE="wordpress:${WORDPRESS_VERSION}-php${PHP_VERSION}-apache"
 WPCLI_IMAGE="wordpress:cli-${WPCLI_VERSION}-php${PHP_VERSION}"
+WORDPRESS_CONFIG_EXTRA=$'define(\x27WP_DEBUG_LOG\x27, \x27/qa/debug.log\x27);\ndefine(\x27WP_DEBUG_DISPLAY\x27, false);\ndefine(\x27WP_ENVIRONMENT_TYPE\x27, \x27local\x27);\n@ini_set(\x27display_errors\x27, 0);'
 ARTIFACT_FILENAME="${SLUG}-${PLUGIN_VERSION}.zip"
 CHECKSUM_FILENAME="${ARTIFACT_FILENAME}.sha256"
 RUN_STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -203,6 +204,7 @@ wp_cli() {
         --env WORDPRESS_DB_USER=wordpress \
         --env WORDPRESS_DB_PASSWORD=wordpress \
         --env WORDPRESS_DB_NAME=wordpress \
+        --env WORDPRESS_CONFIG_EXTRA="$WORDPRESS_CONFIG_EXTRA" \
         --user 33:33 \
         "$WPCLI_IMAGE" wp "$@"
 }
@@ -267,9 +269,6 @@ start_stack() {
     CONTAINERS+=("$DB_CONTAINER")
     wait_for_database
 
-    local config_extra
-    config_extra=$'define(\x27WP_DEBUG_LOG\x27, \x27/qa/debug.log\x27);\ndefine(\x27WP_DEBUG_DISPLAY\x27, false);\ndefine(\x27WP_ENVIRONMENT_TYPE\x27, \x27local\x27);\n@ini_set(\x27display_errors\x27, 0);'
-
     docker run -d \
         --name "$WP_CONTAINER" \
         --network "$NETWORK" \
@@ -281,7 +280,7 @@ start_stack() {
         --env WORDPRESS_DB_PASSWORD=wordpress \
         --env WORDPRESS_DB_NAME=wordpress \
         --env WORDPRESS_DEBUG=1 \
-        --env WORDPRESS_CONFIG_EXTRA="$config_extra" \
+        --env WORDPRESS_CONFIG_EXTRA="$WORDPRESS_CONFIG_EXTRA" \
         "$WORDPRESS_IMAGE" >/dev/null
     CONTAINERS+=("$WP_CONTAINER")
     wait_for_wordpress_files
@@ -387,6 +386,7 @@ run_fresh_install_phase() {
 
     assert_eq "1" "$(wp_cli user meta get 1 _wrav_ev_verified)" "First activation protects the existing administrator"
     assert_eq "ok" "$(wp_cli eval '$u = wp_authenticate("admin", "QA-Admin-Password-Only-123!"); echo $u instanceof WP_User ? "ok" : "error";')" "Administrator authentication remains available"
+    assert_eq "yes" "$(wp_cli eval 'echo wp_is_application_passwords_available() ? "yes" : "no";')" "Application Passwords are globally available in the local QA environment"
 
     wp_cli option update users_can_register 1 >/dev/null
     native_register smokeuser smokeuser@example.test

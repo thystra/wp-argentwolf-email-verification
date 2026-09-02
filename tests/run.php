@@ -173,6 +173,21 @@ $assert(
 	'Runtime qualification must invoke the wp executable explicitly in the WP-CLI image.'
 );
 $assert(
+	2 === substr_count(
+		(string) $runtime_harness,
+		'--env WORDPRESS_CONFIG_EXTRA="$WORDPRESS_CONFIG_EXTRA"'
+	),
+	'Runtime qualification must pass the same WordPress config extras to the web and WP-CLI containers.'
+);
+$assert(
+	str_contains( (string) $runtime_harness, 'WP_ENVIRONMENT_TYPE' )
+		&& str_contains(
+			(string) $runtime_harness,
+			'wp_is_application_passwords_available()'
+		),
+	'Runtime qualification must enable and verify core Application Password availability before per-user checks.'
+);
+$assert(
 	str_contains(
 		(string) $legacy,
 		'No removal before 1.0.0'

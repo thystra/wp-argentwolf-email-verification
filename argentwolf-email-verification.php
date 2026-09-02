@@ -3,7 +3,7 @@
  * Plugin Name: ArgentWolf Email Verification
  * Plugin URI: https://forgejo.argentwolf.org/alan/wp-plugin-argentwolf-email-verification
  * Description: Keeps newly self-registered accounts inactive until the user verifies the registered email address. Verification is processed locally through WordPress and wp_mail().
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.1
  * Requires PHP: 8.4
  * Author: Alan Johnson
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class ArgentWolf_Email_Verification {
-	private const VERSION            = '1.0.1';
+	private const VERSION            = '1.0.2';
 	private const OPTION_INITIALIZED = 'wrav_ev_initialized';
 	private const OPTION_SETTINGS    = 'wrav_ev_settings';
 
@@ -460,22 +460,12 @@ final class ArgentWolf_Email_Verification {
 			return $return;
 		}
 
-		$analysis = self::analyze_mail_recipients( $atts );
+		$analysis = self::analyze_pending_mail_recipients( $atts );
 		if ( $analysis['has_unknown'] || empty( $analysis['emails'] ) ) {
 			return $return;
 		}
 
-		$pending = 0;
-		$allowed = 0;
-		foreach ( array_unique( $analysis['emails'] ) as $email ) {
-			if ( self::email_belongs_to_pending_user( $email ) ) {
-				++$pending;
-			} else {
-				++$allowed;
-			}
-		}
-
-		if ( $pending > 0 && 0 === $allowed ) {
+		if ( $analysis['pending'] > 0 && 0 === $analysis['allowed'] ) {
 			do_action( 'argentwolf_email_verification_mail_suppressed', $atts, $analysis['emails'] );
 			do_action( 'wrav_ev_mail_suppressed', $atts, $analysis['emails'] );
 			return true;
@@ -493,6 +483,23 @@ final class ArgentWolf_Email_Verification {
 			return $args;
 		}
 
+		/*
+		 * Core applies the `wp_mail` filter before `pre_wp_mail`. Preserve an
+		 * all-pending message here so preempt_pending_only_mail() can still see
+		 * the recipients and intentionally short-circuit the send as successful.
+		 * Mixed-recipient messages continue below and have only pending addresses
+		 * removed.
+		 */
+		$analysis = self::analyze_pending_mail_recipients( $args );
+		if (
+			! $analysis['has_unknown'] &&
+			! empty( $analysis['emails'] ) &&
+			$analysis['pending'] > 0 &&
+			0 === $analysis['allowed']
+		) {
+			return $args;
+		}
+
 		if ( array_key_exists( 'to', $args ) ) {
 			$args['to'] = self::remove_pending_recipients( $args['to'] );
 		}
@@ -505,9 +512,32 @@ final class ArgentWolf_Email_Verification {
 	}
 
 	/**
+	 * Analyze whether recognized recipients belong to pending accounts.
+	 *
 	 * @param array $atts wp_mail() arguments.
-	 * @return array{emails:array<int,string>,has_unknown:bool}
+	 * @return array{emails:array<int,string>,has_unknown:bool,pending:int,allowed:int}
 	 */
+	private static function analyze_pending_mail_recipients( array $atts ): array {
+		$analysis = self::analyze_mail_recipients( $atts );
+		$pending  = 0;
+		$allowed  = 0;
+
+		foreach ( array_unique( $analysis['emails'] ) as $email ) {
+			if ( self::email_belongs_to_pending_user( $email ) ) {
+				++$pending;
+			} else {
+				++$allowed;
+			}
+		}
+
+		return array(
+			'emails'      => $analysis['emails'],
+			'has_unknown' => $analysis['has_unknown'],
+			'pending'     => $pending,
+			'allowed'     => $allowed,
+		);
+	}
+
 	private static function analyze_mail_recipients( array $atts ): array {
 		$analysis = array(
 			'emails'      => array(),

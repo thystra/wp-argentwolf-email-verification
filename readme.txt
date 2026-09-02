@@ -4,7 +4,7 @@ Tags: email verification, account activation, registration, user verification
 Requires at least: 6.1
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,10 @@ The error action receives a stable error code and a context array. It lets a log
 
 == Upgrade Notice ==
 
+= 1.0.2 =
+
+Fixes pending-only mail suppression found during runtime QA.
+
 = 1.0.1 =
 
 Compatibility release for WordPress 7.1. Existing installations retain their verification settings and user metadata.
@@ -150,6 +154,11 @@ Compatibility release for WordPress 7.1. Existing installations retain their ver
 Initial public WordPress.org release. Existing installations retain their verification settings and user metadata.
 
 == Changelog ==
+
+= 1.0.2 =
+
+* Fixed pending-only mail suppression across WordPress `wp_mail`/`pre_wp_mail` sequencing.
+* Added regression coverage for pending-only and mixed-recipient messages.
 
 = 1.0.1 =
 

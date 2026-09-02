@@ -137,14 +137,14 @@ jobs:
       - name: Verify checksum
         run: |
           cd dist
-          sha256sum -c argentwolf-email-verification-1.0.1.zip.sha256
+          sha256sum -c argentwolf-email-verification-1.0.2.zip.sha256
 
       - name: Upload package
         uses: https://code.forgejo.org/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5
         with:
-          name: argentwolf-email-verification-1.0.1
+          name: argentwolf-email-verification-1.0.2
           path: |
-            dist/argentwolf-email-verification-1.0.1.zip
-            dist/argentwolf-email-verification-1.0.1.zip.sha256
+            dist/argentwolf-email-verification-1.0.2.zip
+            dist/argentwolf-email-verification-1.0.2.zip.sha256
 
 # EOF: .forgejo/workflows/ci.yml

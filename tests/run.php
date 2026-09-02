@@ -45,12 +45,12 @@ preg_match(
 );
 
 $assert(
-	'1.0.1' === ( $header[1] ?? null ),
-	'Plugin header version must be 1.0.1.'
+	'1.0.2' === ( $header[1] ?? null ),
+	'Plugin header version must be 1.0.2.'
 );
 $assert(
-	'1.0.1' === ( $stable[1] ?? null ),
-	'Stable Tag must be 1.0.1.'
+	'1.0.2' === ( $stable[1] ?? null ),
+	'Stable Tag must be 1.0.2.'
 );
 $assert(
 	str_contains(

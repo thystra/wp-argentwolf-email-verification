@@ -81,7 +81,7 @@ The status function returns `verified`, `pending`, or `unknown`.
 
 = Is PHP 8.4 supported? =
 
-Tested with PHP 8.4; PHP 8.4 is no longer supported or tested.
+PHP 8.4 meets the plugin's minimum requirement and was tested with this release, but it is no longer tested in CI. PHP 8.5 or newer is recommended.
 
 == Settings ==
 
@@ -167,7 +167,7 @@ Initial public WordPress.org release. Existing installations retain their verifi
 
 * Updated WordPress.org compatibility metadata and continuous-integration tests for WordPress 7.2.
 * No verification behavior, settings, or stored user data changed in this release.
-* Tested with PHP 8.4; PHP 8.4 is no longer supported or tested.
+* Tested with PHP 8.4; PHP 8.4 is no longer tested in CI.
 
 = 1.0.2 =
 

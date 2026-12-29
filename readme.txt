@@ -2,9 +2,9 @@
 Contributors: thystra
 Tags: email verification, account activation, registration, user verification
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,10 @@ The error action receives a stable error code and a context array. It lets a log
 
 == Upgrade Notice ==
 
+= 1.0.3 =
+
+Compatibility release for WordPress 7.2. Existing installations retain their verification settings and user metadata.
+
 = 1.0.2 =
 
 Fixes pending-only mail suppression found during runtime QA.
@@ -154,6 +158,11 @@ Compatibility release for WordPress 7.1. Existing installations retain their ver
 Initial public WordPress.org release. Existing installations retain their verification settings and user metadata.
 
 == Changelog ==
+
+= 1.0.3 =
+
+* Updated WordPress.org compatibility metadata and continuous-integration tests for WordPress 7.2.
+* No verification behavior, settings, or stored user data changed in this release.
 
 = 1.0.2 =
 
@@ -195,32 +204,3 @@ Initial public WordPress.org release. Existing installations retain their verifi
 * Documented and narrowly suppressed two intentional Plugin Check slow-query warnings.
 * The affected queries remain bounded and are used only for daily pending-account cleanup and the administrative pending-account count.
 * No verification, login, email, cleanup, settings, or data-storage behavior changed.
-
-= 0.3.1 =
-
-* Added the missing translator explanation for the verification greeting placeholder.
-* Replaced direct PHP error-log writes with an integration action for operational errors.
-* Replaced direct database queries with WordPress user and post query APIs.
-* Corrected WordPress.org readme branding, version, and public documentation.
-* Preserved existing verification settings, user metadata, hooks, and behavior.
-
-= 0.3.0 =
-
-* Standardized the public name, slug, text domain, main file, and integration API as ArgentWolf Email Verification.
-* Added public verification-status functions for companion plugins.
-* Added canonical lifecycle actions while retaining selected legacy aliases.
-* Added WordPress privacy-policy, exporter, and eraser integration.
-* Added repository documentation, validation tooling, and deterministic release packaging.
-* Added a support-development link to the settings page and plugin action row.
-* Preserved existing `wrav_ev_*` settings and user metadata for upgrade compatibility.
-
-= 0.2.0 =
-
-* Added configurable deletion of stale pending accounts.
-* Added daily WP-Cron cleanup and a manual cleanup action.
-* Added settings for retention and pending-recipient mail suppression.
-* Added mixed-recipient filtering and cleanup safety exclusions.
-
-= 0.1.0 =
-
-* Initial test release.

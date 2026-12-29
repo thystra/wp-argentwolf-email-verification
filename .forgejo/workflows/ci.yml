@@ -8,9 +8,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   php:
     name: PHP ${{ matrix.php }}
@@ -45,7 +42,7 @@ jobs:
         run: composer test
 
   wordpress:
-    name: WordPress 7.1 integration
+    name: WordPress 7.2 integration
     runs-on: forgejo-workstation
     services:
       mysql:
@@ -91,7 +88,7 @@ jobs:
             root \
             '' \
             mysql:3306 \
-            7.1
+            7.2
           test -r "${WP_TESTS_DIR}/includes/functions.php"
           test -r "${WP_TESTS_DIR}/includes/bootstrap.php"
           test -r "${WP_TESTS_DIR}/wp-tests-config.php"
@@ -137,14 +134,14 @@ jobs:
       - name: Verify checksum
         run: |
           cd dist
-          sha256sum -c argentwolf-email-verification-1.0.2.zip.sha256
+          sha256sum -c argentwolf-email-verification-1.0.3.zip.sha256
 
       - name: Upload package
         uses: https://code.forgejo.org/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5
         with:
-          name: argentwolf-email-verification-1.0.2
+          name: argentwolf-email-verification-1.0.3
           path: |
-            dist/argentwolf-email-verification-1.0.2.zip
-            dist/argentwolf-email-verification-1.0.2.zip.sha256
+            dist/argentwolf-email-verification-1.0.3.zip
+            dist/argentwolf-email-verification-1.0.3.zip.sha256
 
 # EOF: .forgejo/workflows/ci.yml

@@ -45,12 +45,12 @@ preg_match(
 );
 
 $assert(
-	'1.0.2' === ( $header[1] ?? null ),
-	'Plugin header version must be 1.0.2.'
+	'1.0.3' === ( $header[1] ?? null ),
+	'Plugin header version must be 1.0.3.'
 );
 $assert(
-	'1.0.2' === ( $stable[1] ?? null ),
-	'Stable Tag must be 1.0.2.'
+	'1.0.3' === ( $stable[1] ?? null ),
+	'Stable Tag must be 1.0.3.'
 );
 $assert(
 	str_contains(
@@ -112,15 +112,23 @@ $assert(
 	'^9.6.16' === (
 		$composer['require-dev']['phpunit/phpunit'] ?? null
 	),
-	'WordPress 7.1 integration must use PHPUnit 9.6.'
+	'WordPress 7.2 integration must use PHPUnit 9.6.'
 );
 $assert(
-	str_contains( (string) $workflow, "php-version: '8.4'" ),
-	'CI must use PHP 8.4 for fixed-version jobs.'
+	str_contains( (string) $workflow, "php-version: '8.5'" ),
+	'CI must use PHP 8.5 for fixed-version jobs.'
 );
 $assert(
 	str_contains( (string) $workflow, "- '8.5'" ),
 	'CI must exercise PHP 8.5.'
+);
+$assert(
+	str_contains( (string) $workflow, "- '8.6'" ),
+	'CI must exercise PHP 8.6.'
+);
+$assert(
+	! str_contains( (string) $workflow, "- '8.4'" ) && ! str_contains( (string) $workflow, "php-version: '8.4'" ),
+	'CI must not use PHP 8.4.'
 );
 $assert(
 	! str_contains( (string) $workflow, "- '7.4'" ),
@@ -135,8 +143,8 @@ $assert(
 	'Forgejo CI must not target GitHub-hosted ubuntu-latest runners.'
 );
 $assert(
-	str_contains( (string) $workflow, 'WordPress 7.1 integration' ),
-	'CI must exercise the WordPress 7.1 integration suite.'
+	str_contains( (string) $workflow, 'WordPress 7.2 integration' ),
+	'CI must exercise the WordPress 7.2 integration suite.'
 );
 $assert(
 	str_contains( (string) $workflow, 'mysql:3306' ),

@@ -8,9 +8,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   php:
     name: PHP ${{ matrix.php }}
@@ -19,8 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         php:
-          - '8.4'
+          # PHP 8.4 was tested and passed up to this release; it was dropped from the CI matrix on 2026-12-29 and is no longer tested in CI.
           - '8.5'
+          - '8.6'
 
     steps:
       - name: Check out repository
@@ -29,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up PHP
-        uses: https://github.com/shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+        uses: https://github.com/shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -45,7 +43,7 @@ jobs:
         run: composer test
 
   wordpress:
-    name: WordPress 7.1 integration
+    name: WordPress 7.2 integration
     runs-on: forgejo-workstation
     services:
       mysql:
@@ -66,9 +64,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up PHP
-        uses: https://github.com/shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+        uses: https://github.com/shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           coverage: none
           extensions: mysqli
           tools: composer:v2
@@ -91,7 +89,7 @@ jobs:
             root \
             '' \
             mysql:3306 \
-            7.1
+            7.2
           test -r "${WP_TESTS_DIR}/includes/functions.php"
           test -r "${WP_TESTS_DIR}/includes/bootstrap.php"
           test -r "${WP_TESTS_DIR}/wp-tests-config.php"
@@ -122,9 +120,9 @@ jobs:
           apt-get install -y --no-install-recommends zip unzip
 
       - name: Set up PHP
-        uses: https://github.com/shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+        uses: https://github.com/shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           coverage: none
           tools: composer:v2
 
@@ -137,14 +135,14 @@ jobs:
       - name: Verify checksum
         run: |
           cd dist
-          sha256sum -c argentwolf-email-verification-1.0.2.zip.sha256
+          sha256sum -c argentwolf-email-verification-1.0.3.zip.sha256
 
       - name: Upload package
         uses: https://code.forgejo.org/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5
         with:
-          name: argentwolf-email-verification-1.0.2
+          name: argentwolf-email-verification-1.0.3
           path: |
-            dist/argentwolf-email-verification-1.0.2.zip
-            dist/argentwolf-email-verification-1.0.2.zip.sha256
+            dist/argentwolf-email-verification-1.0.3.zip
+            dist/argentwolf-email-verification-1.0.3.zip.sha256
 
 # EOF: .forgejo/workflows/ci.yml

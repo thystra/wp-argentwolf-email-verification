@@ -115,12 +115,20 @@ $assert(
 	'WordPress 7.2 integration must use PHPUnit 9.6.'
 );
 $assert(
-	str_contains( (string) $workflow, "php-version: '8.4'" ),
-	'CI must use PHP 8.4 for fixed-version jobs.'
+	str_contains( (string) $workflow, "php-version: '8.5'" ),
+	'CI must use PHP 8.5 for fixed-version jobs.'
 );
 $assert(
 	str_contains( (string) $workflow, "- '8.5'" ),
 	'CI must exercise PHP 8.5.'
+);
+$assert(
+	str_contains( (string) $workflow, "- '8.6'" ),
+	'CI must exercise PHP 8.6.'
+);
+$assert(
+	! str_contains( (string) $workflow, "- '8.4'" ) && ! str_contains( (string) $workflow, "php-version: '8.4'" ),
+	'CI must not use PHP 8.4.'
 );
 $assert(
 	! str_contains( (string) $workflow, "- '7.4'" ),

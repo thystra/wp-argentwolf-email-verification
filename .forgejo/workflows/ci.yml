@@ -16,6 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         php:
+          # PHP 8.4 was tested and passed up to this release, but was dropped from CI on 2026-12-29 and is no longer supported.
           - '8.5'
           - '8.6'
 

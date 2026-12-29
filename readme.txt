@@ -79,6 +79,10 @@ Yes. Use the public functions:
 
 The status function returns `verified`, `pending`, or `unknown`.
 
+= Is PHP 8.4 supported? =
+
+Tested with PHP 8.4; PHP 8.4 is no longer supported or tested.
+
 == Settings ==
 
 The settings page is under **Settings > Email Verification**.
@@ -163,6 +167,7 @@ Initial public WordPress.org release. Existing installations retain their verifi
 
 * Updated WordPress.org compatibility metadata and continuous-integration tests for WordPress 7.2.
 * No verification behavior, settings, or stored user data changed in this release.
+* Tested with PHP 8.4; PHP 8.4 is no longer supported or tested.
 
 = 1.0.2 =
 
